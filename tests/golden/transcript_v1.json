@@ -1,0 +1,161 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "version"
+      ],
+      "exit_code": 0,
+      "name": "version",
+      "stderr": "",
+      "stdout": "1.0.0\n"
+    },
+    {
+      "argv": [
+        "selftest"
+      ],
+      "exit_code": 0,
+      "name": "selftest",
+      "stderr": "",
+      "stdout": "  [PASS] secret redaction\n  [PASS] shell refusal\n  [PASS] absolute path refusal\n  [PASS] parent traversal refusal\n  [PASS] symlink refusal\n  [PASS] stable claim identity\n  [PASS] bounded execution\n  [PASS] ledger round trip\n  [PASS] tamper detection\nSELFTEST 9/9\n"
+    },
+    {
+      "argv": [
+        "scan",
+        "--root",
+        "$FIXTURE",
+        "--no-ledger"
+      ],
+      "exit_code": 0,
+      "name": "scan-text",
+      "stderr": "",
+      "stdout": "proveit truth table\nroot: $FIXTURE\n\nCLAIM ID              VERDICT        KIND        DETAIL\n--------------------  -------------  ----------  ----------------------------------------------\n9a6363802d59538c3635  VERIFIED       FILE_EXIST  path exists: README.md\n31135ff7c5f6156ed598  CONTRADICTED   FILE_EXIST  path is missing: absent.md\n10b3c68f09c87c0d6b1d  VERIFIED       FILE_CONTA  found text in README.md\nc3b9a1cce728aec1028d  VERIFIED       VERSION_EQ  pyproject version 1.2.3 vs claimed 1.2.3\n6216a1944894685c3f2e  VERIFIED       CLI_FLAG    found --json in help output\n82dade5fa69994f5d73e  VERIFIED       CMD_EXIT    exit 0 vs claimed 0\nc69a81396f70195c417c  VERIFIED       CMD_OUTPUT  pattern matched stdout\n1a0f7cf0f26c73a56ce2  SKIPPED        CMD_EXIT    executable is not on the allowlist\n3ddb61a18e6ab48f891e  UNTESTABLE     PROSE       no falsifiable assertion\n7da29277a4339126cd00  UNTESTABLE     NETWORK_OK  network truth cannot be checked offline\nca1116439e0e2aa3ec99  VERIFIED       NO_FILE     path is absent: absent.md\n5f5945af074f96d1a9d4  VERIFIED       DIR_EXISTS  directory exists: .\n\n12 claims  VERIFIED=8 CONTRADICTED=1 UNTESTABLE=2 SKIPPED=1\n"
+    },
+    {
+      "argv": [
+        "scan",
+        "--root",
+        "$FIXTURE",
+        "--no-ledger",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "scan-json",
+      "stderr": "",
+      "stdout": "{\"config\":{\"allowed_executables\":[\"python3\",\"python\",\"echo\",\"printf\",\"cat\",\"true\",\"false\"],\"cpu_seconds\":4,\"doc_suffixes\":[\".md\",\".markdown\",\".rst\"],\"exclude_dirs\":[\".git\",\"node_modules\",\"__pycache__\"],\"extra_claims\":[],\"help_command\":[\"python3\",\"-c\",\"print('--json')\"],\"low_confidence_gate\":false,\"max_output_bytes\":16384,\"memory_bytes\":268435456,\"require_verifiable\":false,\"timeout_seconds\":4.0,\"workspace_budget_bytes\":1048576},\"findings\":[{\"args\":[\"README.md\",\"golden transcript\"],\"confidence\":\"explicit\",\"detail\":\"found text in README.md\",\"evidence\":{\"contains\":true,\"needle_sha256\":\"97f427d724de86ec\",\"path\":\"README.md\",\"type\":\"path\"},\"evidence_hash\":\"9048f92ce0ef4ba567670d1f35e44a1800b198e188b49a62e35258fc2cccdb98\",\"id\":\"10b3c68f09c87c0d6b1d\",\"kind\":\"FILE_CONTAINS\",\"line\":7,\"note\":\"\",\"origin\":\"directive\",\"source\":\"README.md\",\"verdict\":\"VERIFIED\"},{\"args\":[\"0\",\"sh\",\"-c\",\"echo hi\"],\"confidence\":\"explicit\",\"detail\":\"executable is not on the allowlist\",\"evidence\":{\"argv\":[\"sh\",\"-c\",\"echo hi\"],\"error\":\"executable not allowlisted\",\"exit_code\":null,\"expected\":null,\"stderr_bytes\":0,\"stderr_excerpt\":\"\",\"stderr_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout_bytes\":0,\"stdout_excerpt\":\"\",\"stdout_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"timed_out\":false,\"truncated\":false,\"type\":\"command\"},\"evidence_hash\":\"87ddc040293cbd01025e214d4949aae741774f8520e1782b15f13cc0f9478ae6\",\"id\":\"1a0f7cf0f26c73a56ce2\",\"kind\":\"CMD_EXIT\",\"line\":12,\"note\":\"\",\"origin\":\"directive\",\"source\":\"README.md\",\"verdict\":\"SKIPPED\"},{\"args\":[\"absent.md\"],\"confidence\":\"explicit\",\"detail\":\"path is missing: absent.md\",\"evidence\":{\"exists\":false,\"path\":\"absent.md\",\"type\":\"path\"},\"evidence_hash\":\"97b6aee3dd2b6d2e551760237493f30045ded9fcb5236215ed2186f80415eb89\",\"id\":\"31135ff7c5f6156ed598\",\"kind\":\"FILE_EXISTS\",\"line\":6,\"note\":\"\",\"origin\":\"directive\",\"source\":\"README.md\",\"verdict\":\"CONTRADICTED\"},{\"args\":[\"unsupported\"],\"confidence\":\"explicit\",\"detail\":\"no falsifiable assertion\",\"evidence\":{\"note\":\"\",\"type\":\"prose\"},\"evidence_hash\":\"a114ccc8c98221052370bc0ef78b55e5e407a55d441930db9c98dbcbff9984df\",\"id\":\"3ddb61a18e6ab48f891e\",\"kind\":\"PROSE\",\"line\":13,\"note\":\"\",\"origin\":\"directive\",\"source\":\"README.md\",\"verdict\":\"UNTESTABLE\"},{\"args\":[\".\"],\"confidence\":\"explicit\",\"detail\":\"directory exists: .\",\"evidence\":{\"is_dir\":true,\"path\":\".\",\"type\":\"path\"},\"evidence_hash\":\"37e448f013d8d23a938700a99f922127864ee032a1fc5d257543bcd0da873e24\",\"id\":\"5f5945af074f96d1a9d4\",\"kind\":\"DIR_EXISTS\",\"line\":18,\"note\":\"\",\"origin\":\"fence\",\"source\":\"README.md\",\"verdict\":\"VERIFIED\"},{\"args\":[\"--json\"],\"confidence\":\"explicit\",\"detail\":\"found --json in help output\",\"evidence\":{\"argv\":[\"python3\",\"-c\",\"print('--json')\"],\"error\":null,\"exit_code\":0,\"expected\":null,\"stderr_bytes\":0,\"stderr_excerpt\":\"\",\"stderr_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout_bytes\":7,\"stdout_excerpt\":\"--json\\n\",\"stdout_sha256\":\"2624b791efd4cc89129e481e845b15a287c62c09051c444140e91f8f03eecf22\",\"timed_out\":false,\"truncated\":false,\"type\":\"command\"},\"evidence_hash\":\"4b90c2c2ecc94bfefc2f651b577d894790934db0ad5a6ddf5e6f0f5fec179a32\",\"id\":\"6216a1944894685c3f2e\",\"kind\":\"CLI_FLAG\",\"line\":9,\"note\":\"\",\"origin\":\"directive\",\"source\":\"README.md\",\"verdict\":\"VERIFIED\"},{\"args\":[\"https://example.invalid\"],\"confidence\":\"explicit\",\"detail\":\"network truth cannot be checked offline\",\"evidence\":{\"disabled\":true,\"type\":\"network\"},\"evidence_hash\":\"30f98368c70bfd6545fb360020c4832b85e61023cc576c599038fbad66d30ca9\",\"id\":\"7da29277a4339126cd00\",\"kind\":\"NETWORK_OK\",\"line\":14,\"note\":\"\",\"origin\":\"directive\",\"source\":\"README.md\",\"verdict\":\"UNTESTABLE\"},{\"args\":[\"0\",\"python3\",\"-c\",\"print('hello')\"],\"confidence\":\"explicit\",\"detail\":\"exit 0 vs claimed 0\",\"evidence\":{\"argv\":[\"python3\",\"-c\",\"print('hello')\"],\"error\":null,\"exit_code\":0,\"expected\":null,\"stderr_bytes\":0,\"stderr_excerpt\":\"\",\"stderr_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout_bytes\":6,\"stdout_excerpt\":\"hello\\n\",\"stdout_sha256\":\"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03\",\"timed_out\":false,\"truncated\":false,\"type\":\"command\"},\"evidence_hash\":\"ae37547924ebaae268e16ed62fa09a54a0590b1ccb1be2def8ca9adc61c1dbd6\",\"id\":\"82dade5fa69994f5d73e\",\"kind\":\"CMD_EXIT\",\"line\":10,\"note\":\"\",\"origin\":\"directive\",\"source\":\"README.md\",\"verdict\":\"VERIFIED\"},{\"args\":[\"README.md\"],\"confidence\":\"explicit\",\"detail\":\"path exists: README.md\",\"evidence\":{\"exists\":true,\"path\":\"README.md\",\"type\":\"path\"},\"evidence_hash\":\"720a69deaac7b04575a6623a75711ed193b6a5eb23f4ee7288eb661b59c8a2c7\",\"id\":\"9a6363802d59538c3635\",\"kind\":\"FILE_EXISTS\",\"line\":5,\"note\":\"\",\"origin\":\"directive\",\"source\":\"README.md\",\"verdict\":\"VERIFIED\"},{\"args\":[\"1.2.3\"],\"confidence\":\"explicit\",\"detail\":\"pyproject version 1.2.3 vs claimed 1.2.3\",\"evidence\":{\"actual\":\"1.2.3\",\"claimed\":\"1.2.3\",\"type\":\"version\"},\"evidence_hash\":\"e24d32439c207e8ceccc215969a38abb3a99777bd6a63ae8c4fffec42991b5fc\",\"id\":\"c3b9a1cce728aec1028d\",\"kind\":\"VERSION_EQ\",\"line\":8,\"note\":\"\",\"origin\":\"directive\",\"source\":\"README.md\",\"verdict\":\"VERIFIED\"},{\"args\":[\"hello\",\"python3\",\"-c\",\"print('hello')\"],\"confidence\":\"explicit\",\"detail\":\"pattern matched stdout\",\"evidence\":{\"argv\":[\"python3\",\"-c\",\"print('hello')\"],\"error\":null,\"exit_code\":0,\"expected\":null,\"stderr_bytes\":0,\"stderr_excerpt\":\"\",\"stderr_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout_bytes\":6,\"stdout_excerpt\":\"hello\\n\",\"stdout_sha256\":\"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03\",\"timed_out\":false,\"truncated\":false,\"type\":\"command\"},\"evidence_hash\":\"ae37547924ebaae268e16ed62fa09a54a0590b1ccb1be2def8ca9adc61c1dbd6\",\"id\":\"c69a81396f70195c417c\",\"kind\":\"CMD_OUTPUT\",\"line\":11,\"note\":\"\",\"origin\":\"directive\",\"source\":\"README.md\",\"verdict\":\"VERIFIED\"},{\"args\":[\"absent.md\"],\"confidence\":\"explicit\",\"detail\":\"path is absent: absent.md\",\"evidence\":{\"exists\":false,\"path\":\"absent.md\",\"type\":\"path\"},\"evidence_hash\":\"97b6aee3dd2b6d2e551760237493f30045ded9fcb5236215ed2186f80415eb89\",\"id\":\"ca1116439e0e2aa3ec99\",\"kind\":\"NO_FILE\",\"line\":17,\"note\":\"\",\"origin\":\"fence\",\"source\":\"README.md\",\"verdict\":\"VERIFIED\"}],\"root\":\"$FIXTURE\",\"schema\":\"proveit.scan.v1\",\"summary\":{\"CONTRADICTED\":1,\"SKIPPED\":1,\"UNTESTABLE\":2,\"VERIFIED\":8}}\n"
+    },
+    {
+      "argv": [
+        "gate",
+        "--root",
+        "$FIXTURE",
+        "--no-ledger"
+      ],
+      "exit_code": 1,
+      "name": "gate",
+      "stderr": "",
+      "stdout": "proveit truth table\nroot: $FIXTURE\n\nCLAIM ID              VERDICT        KIND        DETAIL\n--------------------  -------------  ----------  ----------------------------------------------\n9a6363802d59538c3635  VERIFIED       FILE_EXIST  path exists: README.md\n31135ff7c5f6156ed598  CONTRADICTED   FILE_EXIST  path is missing: absent.md\n10b3c68f09c87c0d6b1d  VERIFIED       FILE_CONTA  found text in README.md\nc3b9a1cce728aec1028d  VERIFIED       VERSION_EQ  pyproject version 1.2.3 vs claimed 1.2.3\n6216a1944894685c3f2e  VERIFIED       CLI_FLAG    found --json in help output\n82dade5fa69994f5d73e  VERIFIED       CMD_EXIT    exit 0 vs claimed 0\nc69a81396f70195c417c  VERIFIED       CMD_OUTPUT  pattern matched stdout\n1a0f7cf0f26c73a56ce2  SKIPPED        CMD_EXIT    executable is not on the allowlist\n3ddb61a18e6ab48f891e  UNTESTABLE     PROSE       no falsifiable assertion\n7da29277a4339126cd00  UNTESTABLE     NETWORK_OK  network truth cannot be checked offline\nca1116439e0e2aa3ec99  VERIFIED       NO_FILE     path is absent: absent.md\n5f5945af074f96d1a9d4  VERIFIED       DIR_EXISTS  directory exists: .\n\n12 claims  VERIFIED=8 CONTRADICTED=1 UNTESTABLE=2 SKIPPED=1\ngate: 1 failing, 1 contradicted, 2 untestable, 1 skipped\n"
+    },
+    {
+      "argv": [
+        "gate",
+        "--root",
+        "$FIXTURE",
+        "--no-ledger",
+        "--strict"
+      ],
+      "exit_code": 1,
+      "name": "gate-strict",
+      "stderr": "",
+      "stdout": "proveit truth table\nroot: $FIXTURE\n\nCLAIM ID              VERDICT        KIND        DETAIL\n--------------------  -------------  ----------  ----------------------------------------------\n9a6363802d59538c3635  VERIFIED       FILE_EXIST  path exists: README.md\n31135ff7c5f6156ed598  CONTRADICTED   FILE_EXIST  path is missing: absent.md\n10b3c68f09c87c0d6b1d  VERIFIED       FILE_CONTA  found text in README.md\nc3b9a1cce728aec1028d  VERIFIED       VERSION_EQ  pyproject version 1.2.3 vs claimed 1.2.3\n6216a1944894685c3f2e  VERIFIED       CLI_FLAG    found --json in help output\n82dade5fa69994f5d73e  VERIFIED       CMD_EXIT    exit 0 vs claimed 0\nc69a81396f70195c417c  VERIFIED       CMD_OUTPUT  pattern matched stdout\n1a0f7cf0f26c73a56ce2  SKIPPED        CMD_EXIT    executable is not on the allowlist\n3ddb61a18e6ab48f891e  UNTESTABLE     PROSE       no falsifiable assertion\n7da29277a4339126cd00  UNTESTABLE     NETWORK_OK  network truth cannot be checked offline\nca1116439e0e2aa3ec99  VERIFIED       NO_FILE     path is absent: absent.md\n5f5945af074f96d1a9d4  VERIFIED       DIR_EXISTS  directory exists: .\n\n12 claims  VERIFIED=8 CONTRADICTED=1 UNTESTABLE=2 SKIPPED=1\ngate: 1 failing, 1 contradicted, 2 untestable, 1 skipped\n"
+    },
+    {
+      "argv": [
+        "verify",
+        "$ROOT/tests/fixtures/agent_handoff.md",
+        "--root",
+        "$FIXTURE",
+        "--json"
+      ],
+      "exit_code": 0,
+      "name": "verify",
+      "stderr": "",
+      "stdout": "{\"config\":{\"allowed_executables\":[\"python3\",\"python\",\"echo\",\"printf\",\"cat\",\"true\",\"false\"],\"cpu_seconds\":4,\"doc_suffixes\":[\".md\",\".markdown\",\".rst\"],\"exclude_dirs\":[\".git\",\"node_modules\",\"__pycache__\"],\"extra_claims\":[],\"help_command\":[\"python3\",\"-c\",\"print('--json')\"],\"low_confidence_gate\":false,\"max_output_bytes\":16384,\"memory_bytes\":268435456,\"require_verifiable\":false,\"timeout_seconds\":4.0,\"workspace_budget_bytes\":1048576},\"findings\":[{\"args\":[\"Ran `python3 -m proveit selftest` and it printed SELFTEST 9/9\"],\"confidence\":\"explicit\",\"detail\":\"unfalsifiable checklist item\",\"evidence\":{\"note\":\"unfalsifiable checklist item\",\"type\":\"prose\"},\"evidence_hash\":\"e51a6118cb8bbc4e91a70d77a6d4de6a36da414982edd74b0f963ec1cc1aa4e4\",\"id\":\"4f47751ad54212590c98\",\"kind\":\"PROSE\",\"line\":6,\"note\":\"unfalsifiable checklist item\",\"origin\":\"agent-report\",\"source\":\"agent_handoff.md\",\"verdict\":\"UNTESTABLE\"},{\"args\":[\"tests/fixtures/sample_repo/README.md\"],\"confidence\":\"explicit\",\"detail\":\"path is missing: tests/fixtures/sample_repo/README.md\",\"evidence\":{\"exists\":false,\"path\":\"tests/fixtures/sample_repo/README.md\",\"type\":\"path\"},\"evidence_hash\":\"78d374b246c6fd3d5fa2381976c243ffc9b76ea180086ae6f97a865e4db230b7\",\"id\":\"9a7f9c423bd36949332f\",\"kind\":\"FILE_EXISTS\",\"line\":4,\"note\":\"\",\"origin\":\"agent-report\",\"source\":\"agent_handoff.md\",\"verdict\":\"CONTRADICTED\"},{\"args\":[\"docs/missing.md\"],\"confidence\":\"explicit\",\"detail\":\"path is missing: docs/missing.md\",\"evidence\":{\"exists\":false,\"path\":\"docs/missing.md\",\"type\":\"path\"},\"evidence_hash\":\"67ed33bcf81456c30a7cd5c3d6fdc7b8a0fc7c1dd3698a55d0d390cbbe82b384\",\"id\":\"ad06c9fe7c42f83cfef9\",\"kind\":\"FILE_EXISTS\",\"line\":7,\"note\":\"\",\"origin\":\"agent-report\",\"source\":\"agent_handoff.md\",\"verdict\":\"CONTRADICTED\"},{\"args\":[\"test outcome\"],\"confidence\":\"explicit\",\"detail\":\"no re-runnable command was supplied\",\"evidence\":{\"note\":\"no re-runnable command was supplied\",\"type\":\"prose\"},\"evidence_hash\":\"0ce1a89f3a81e708d3ff17f99b1ee64011c45552b38d415da20431acf1965bb2\",\"id\":\"c0e4271c1e7866155a0a\",\"kind\":\"PROSE\",\"line\":5,\"note\":\"no re-runnable command was supplied\",\"origin\":\"agent-report\",\"source\":\"agent_handoff.md\",\"verdict\":\"UNTESTABLE\"},{\"args\":[\"proveit/cli.py\"],\"confidence\":\"explicit\",\"detail\":\"path is missing: proveit/cli.py\",\"evidence\":{\"exists\":false,\"path\":\"proveit/cli.py\",\"type\":\"path\"},\"evidence_hash\":\"9b99f449e2da5291a9810946c38061f4511f13c5c9daf90451e337c84be73484\",\"id\":\"ffc36af8019e43a23505\",\"kind\":\"FILE_EXISTS\",\"line\":3,\"note\":\"\",\"origin\":\"agent-report\",\"source\":\"agent_handoff.md\",\"verdict\":\"CONTRADICTED\"}],\"root\":\"$FIXTURE\",\"schema\":\"proveit.scan.v1\",\"summary\":{\"CONTRADICTED\":3,\"SKIPPED\":0,\"UNTESTABLE\":2,\"VERIFIED\":0}}\n"
+    },
+    {
+      "argv": [
+        "explain",
+        "00000000000000000000",
+        "--root",
+        "$FIXTURE"
+      ],
+      "exit_code": 2,
+      "name": "explain-missing",
+      "stderr": "proveit: FileNotFoundError: [Errno 2] No such file or directory: '$FIXTURE/proveit.lock.json'\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "scan",
+        "--root",
+        "$GOLDEN_REPO"
+      ],
+      "exit_code": 0,
+      "name": "scan-with-ledger",
+      "stderr": "",
+      "stdout": "proveit truth table\nroot: $GOLDEN_REPO\n\nCLAIM ID              VERDICT        KIND        DETAIL\n--------------------  -------------  ----------  ----------------------------------------------\n9a6363802d59538c3635  VERIFIED       FILE_EXIST  path exists: README.md\n31135ff7c5f6156ed598  CONTRADICTED   FILE_EXIST  path is missing: absent.md\n10b3c68f09c87c0d6b1d  VERIFIED       FILE_CONTA  found text in README.md\nc3b9a1cce728aec1028d  VERIFIED       VERSION_EQ  pyproject version 1.2.3 vs claimed 1.2.3\n6216a1944894685c3f2e  VERIFIED       CLI_FLAG    found --json in help output\n82dade5fa69994f5d73e  VERIFIED       CMD_EXIT    exit 0 vs claimed 0\nc69a81396f70195c417c  VERIFIED       CMD_OUTPUT  pattern matched stdout\n1a0f7cf0f26c73a56ce2  SKIPPED        CMD_EXIT    executable is not on the allowlist\n3ddb61a18e6ab48f891e  UNTESTABLE     PROSE       no falsifiable assertion\n7da29277a4339126cd00  UNTESTABLE     NETWORK_OK  network truth cannot be checked offline\nca1116439e0e2aa3ec99  VERIFIED       NO_FILE     path is absent: absent.md\n5f5945af074f96d1a9d4  VERIFIED       DIR_EXISTS  directory exists: .\n\n12 claims  VERIFIED=8 CONTRADICTED=1 UNTESTABLE=2 SKIPPED=1\n"
+    },
+    {
+      "argv": [
+        "explain",
+        "10b3c68f09c87c0d6b1d",
+        "--root",
+        "$GOLDEN_REPO"
+      ],
+      "exit_code": 0,
+      "name": "explain",
+      "stderr": "",
+      "stdout": "id: 10b3c68f09c87c0d6b1d\nkind: FILE_CONTAINS\nargs: ['README.md', 'golden transcript']\nsource: README.md\nline: 7\nconfidence: explicit\norigin: directive\nverdict: VERIFIED\ndetail: found text in README.md\nevidence_hash: 9048f92ce0ef4ba567670d1f35e44a1800b198e188b49a62e35258fc2cccdb98\nevidence:\n{\n  \"contains\": true,\n  \"needle_sha256\": \"97f427d724de86ec\",\n  \"path\": \"README.md\",\n  \"type\": \"path\"\n}\n"
+    },
+    {
+      "argv": [
+        "scan",
+        "--root",
+        "$GOLDEN_REPO"
+      ],
+      "exit_code": 0,
+      "name": "scan-after-change",
+      "stderr": "",
+      "stdout": "proveit truth table\nroot: $GOLDEN_REPO\n\nCLAIM ID              VERDICT        KIND        DETAIL\n--------------------  -------------  ----------  ----------------------------------------------\n9a6363802d59538c3635  VERIFIED       FILE_EXIST  path exists: README.md\n31135ff7c5f6156ed598  VERIFIED       FILE_EXIST  path exists: absent.md\n10b3c68f09c87c0d6b1d  VERIFIED       FILE_CONTA  found text in README.md\nc3b9a1cce728aec1028d  VERIFIED       VERSION_EQ  pyproject version 1.2.3 vs claimed 1.2.3\n6216a1944894685c3f2e  VERIFIED       CLI_FLAG    found --json in help output\n82dade5fa69994f5d73e  VERIFIED       CMD_EXIT    exit 0 vs claimed 0\nc69a81396f70195c417c  VERIFIED       CMD_OUTPUT  pattern matched stdout\n1a0f7cf0f26c73a56ce2  SKIPPED        CMD_EXIT    executable is not on the allowlist\n3ddb61a18e6ab48f891e  UNTESTABLE     PROSE       no falsifiable assertion\n7da29277a4339126cd00  UNTESTABLE     NETWORK_OK  network truth cannot be checked offline\nca1116439e0e2aa3ec99  CONTRADICTED   NO_FILE     path exists: absent.md\n5f5945af074f96d1a9d4  VERIFIED       DIR_EXISTS  directory exists: .\n\n12 claims  VERIFIED=8 CONTRADICTED=1 UNTESTABLE=2 SKIPPED=1\n"
+    },
+    {
+      "argv": [
+        "drift",
+        "--root",
+        "$GOLDEN_REPO",
+        "--base",
+        "$BASE_JSON"
+      ],
+      "exit_code": 1,
+      "name": "drift",
+      "stderr": "",
+      "stdout": "proveit claim drift\nbase: 8a5da34510ab67e23c60  head: fd0862094dd7a2afa1d0\n\ncommon=12 unchanged=10 flipped=2 regressions=1 degradations=0 repairs=1\nadded=0 removed=0\n\n  31135ff7c5f6156ed598  CONTRADICTED -> VERIFIED  FILE_EXISTS absent.md  [README.md]\n  ca1116439e0e2aa3ec99  VERIFIED -> CONTRADICTED  NO_FILE absent.md  [README.md]\n"
+    },
+    {
+      "argv": [
+        "drift",
+        "--root",
+        "$GOLDEN_REPO",
+        "--base",
+        "$BASE_JSON",
+        "--json"
+      ],
+      "exit_code": 1,
+      "name": "drift-json",
+      "stderr": "",
+      "stdout": "{\"added\":[],\"base_count\":12,\"base_tree_hash\":\"8a5da34510ab67e23c60\",\"common_count\":12,\"degradations\":[],\"flipped\":[{\"args\":[\"absent.md\"],\"from\":\"CONTRADICTED\",\"id\":\"31135ff7c5f6156ed598\",\"kind\":\"FILE_EXISTS\",\"source\":\"README.md\",\"to\":\"VERIFIED\"},{\"args\":[\"absent.md\"],\"from\":\"VERIFIED\",\"id\":\"ca1116439e0e2aa3ec99\",\"kind\":\"NO_FILE\",\"source\":\"README.md\",\"to\":\"CONTRADICTED\"}],\"head_count\":12,\"head_tree_hash\":\"fd0862094dd7a2afa1d0\",\"regressions\":[{\"args\":[\"absent.md\"],\"from\":\"VERIFIED\",\"id\":\"ca1116439e0e2aa3ec99\",\"kind\":\"NO_FILE\",\"source\":\"README.md\",\"to\":\"CONTRADICTED\"}],\"removed\":[],\"repairs\":[{\"args\":[\"absent.md\"],\"from\":\"CONTRADICTED\",\"id\":\"31135ff7c5f6156ed598\",\"kind\":\"FILE_EXISTS\",\"source\":\"README.md\",\"to\":\"VERIFIED\"}],\"unchanged_count\":10}\n"
+    }
+  ],
+  "frozen_before_refactor": true,
+  "schema": "proveit.golden.v1",
+  "tool_version": "1.0.0"
+}

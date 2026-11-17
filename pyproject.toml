@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proveit"
+version = "1.0.0"
+description = "Your docs, commits and agents make claims. proveit checks them against reality."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["documentation", "testing", "ci", "agents", "verification"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+proveit = "proveit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/proveit/proveit"
+Issues = "https://github.com/proveit/proveit/issues"
+
+[tool.setuptools]
+packages = ["proveit"]

@@ -1,0 +1,49 @@
+name: proveit
+description: Falsify the claims in your docs and agent reports
+author: proveit contributors
+branding:
+  icon: check-square
+  color: green
+inputs:
+  root:
+    description: Repository root
+    required: false
+    default: .
+  config:
+    description: Path to proveit.json
+    required: false
+    default: ""
+  strict:
+    description: Include heuristic claims in the gate
+    required: false
+    default: "false"
+  require-verifiable:
+    description: Fail on UNTESTABLE and SKIPPED too
+    required: false
+    default: "false"
+  upload-ledger:
+    description: Upload proveit.lock.json as an artifact
+    required: false
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.10"
+    - name: Run proveit
+      shell: bash
+      run: |
+        set -euo pipefail
+        args=(gate --root "${{ inputs.root }}")
+        if [ -n "${{ inputs.config }}" ]; then args+=(--config "${{ inputs.config }}"); fi
+        if [ "${{ inputs.strict }}" = "true" ]; then args+=(--strict); fi
+        if [ "${{ inputs.require-verifiable }}" = "true" ]; then args+=(--require-verifiable); fi
+        python3 -m proveit "${args[@]}"
+    - name: Upload ledger
+      if: ${{ inputs.upload-ledger == 'true' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: proveit-ledger
+        path: proveit.lock.json

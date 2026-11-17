@@ -1,0 +1,163 @@
+{
+  "installed_from": "github tarballs + raw.githubusercontent.com",
+  "fetched_at": "2026-11-11",
+  "note": "Upstream SKILL.md files vendored read-only for this build. Licenses belong to their respective owners.",
+  "skills": [
+    {
+      "name": "brainstorming",
+      "upstream": "obra_superpowers/skills/brainstorming",
+      "files": [
+        "SKILL.md",
+        "builder-check-prompt.md",
+        "visual-companion.md"
+      ]
+    },
+    {
+      "name": "grilling",
+      "upstream": "mattpocock_skills/skills/productivity/grilling",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "grill-me",
+      "upstream": "mattpocock_skills/skills/productivity/grill-me",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "upstream": "mattpocock_skills/skills/engineering/improve-codebase-architecture",
+      "files": [
+        "HTML-REPORT.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "upstream": "mattpocock_skills/skills/engineering/codebase-design",
+      "files": [
+        "DEEPENING.md",
+        "DESIGN-IT-TWICE.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "stop-slop",
+      "upstream": "hardikpandya_stop-slop",
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "upstream": "obra_superpowers/skills/verification-before-completion",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "subagent-driven-development",
+      "upstream": "obra_superpowers/skills/subagent-driven-development",
+      "files": [
+        "SKILL.md",
+        "implementer-prompt.md",
+        "re-review-prompt.md",
+        "task-reviewer-prompt.md"
+      ]
+    },
+    {
+      "name": "test-driven-development",
+      "upstream": "obra_superpowers/skills/test-driven-development",
+      "files": [
+        "SKILL.md",
+        "writing-good-tests.md"
+      ]
+    },
+    {
+      "name": "systematic-debugging",
+      "upstream": "obra_superpowers/skills/systematic-debugging",
+      "files": [
+        "SKILL.md",
+        "condition-based-waiting.md",
+        "defense-in-depth.md",
+        "root-cause-tracing.md"
+      ]
+    },
+    {
+      "name": "writing-plans",
+      "upstream": "obra_superpowers/skills/writing-plans",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "executing-plans",
+      "upstream": "obra_superpowers/skills/executing-plans",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "requesting-code-review",
+      "upstream": "obra_superpowers/skills/requesting-code-review",
+      "files": [
+        "SKILL.md",
+        "code-reviewer.md"
+      ]
+    },
+    {
+      "name": "code-review",
+      "upstream": "mattpocock_skills/skills/engineering/code-review",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "diagnosing-bugs",
+      "upstream": "mattpocock_skills/skills/engineering/diagnosing-bugs",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "writing-for-agents",
+      "upstream": "mattpocock_skills/skills/productivity/writing-for-agents",
+      "files": [
+        "SKILL-MECHANICS.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "writing-guidelines",
+      "upstream": "vercel-labs_agent-skills/skills/writing-guidelines",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "find-skills",
+      "upstream": "vercel-labs_skills/skills/find-skills",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "skill-creator",
+      "upstream": "anthropics_skills/skills/skill-creator",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "discernment-nudge",
+      "upstream": "anthropics_skills/skills/discernment-nudge",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

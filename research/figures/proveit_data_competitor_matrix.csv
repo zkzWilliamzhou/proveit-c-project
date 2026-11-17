@@ -1,0 +1,11 @@
+﻿Tool,doc_claim_extraction,sandbox_execution,evidence_receipt,versioned_ledger_drift,agent_report_verification,CI,truth_table
+The Lie Detector,1,1,1,0,0,1,1
+pytest-codeblocks,1,0,0,0,0,1,0
+shelldoc,1,0,0,0,0,1,0
+markdown-exec,1,0,0,0,0,0,0
+rustdoc / mdBook,1,0,0,0,0,1,0
+docopt2,0,0,1,0,0,1,0
+repowise doc-drift,0,0,1,0,1,1,0
+skeptic-agent,0,1,1,1,1,1,0
+dunstan,0,1,1,0,1,1,0
+proveit目标,1,1,1,1,1,1,1

@@ -1,0 +1,124 @@
+{
+  "help_command": [
+    "python3",
+    "-m",
+    "proveit",
+    "gate",
+    "--help"
+  ],
+  "allowed_executables": [
+    "python3",
+    "python",
+    "echo",
+    "printf",
+    "cat",
+    "head",
+    "wc",
+    "grep",
+    "ls",
+    "pwd",
+    "true",
+    "false",
+    "git"
+  ],
+  "exclude_dirs": [
+    ".git",
+    ".hg",
+    ".svn",
+    ".skills",
+    ".venv",
+    "venv",
+    "node_modules",
+    "__pycache__",
+    "build",
+    "dist",
+    ".mypy_cache",
+    ".pytest_cache",
+    "tests/fixtures",
+    "tests/golden",
+    "examples",
+    "agents",
+    ".github",
+    "research"
+  ],
+  "timeout_seconds": 6.0,
+  "max_output_bytes": 65536,
+  "workspace_budget_bytes": 8388608,
+  "cpu_seconds": 6,
+  "memory_bytes": 268435456,
+  "low_confidence_gate": false,
+  "require_verifiable": false,
+  "extra_claims": [
+    {
+      "kind": "FILE_EXISTS",
+      "args": [
+        "README.md"
+      ]
+    },
+    {
+      "kind": "FILE_EXISTS",
+      "args": [
+        "LICENSE"
+      ]
+    },
+    {
+      "kind": "FILE_EXISTS",
+      "args": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "kind": "FILE_EXISTS",
+      "args": [
+        "docs/PLAN.md"
+      ]
+    },
+    {
+      "kind": "FILE_EXISTS",
+      "args": [
+        "proveit/cli.py"
+      ]
+    },
+    {
+      "kind": "FILE_CONTAINS",
+      "args": [
+        "README.md",
+        "proveit checks them against reality"
+      ]
+    },
+    {
+      "kind": "VERSION_EQ",
+      "args": [
+        "1.0.0"
+      ]
+    },
+    {
+      "kind": "CLI_FLAG",
+      "args": [
+        "--json"
+      ]
+    },
+    {
+      "kind": "CLI_FLAG",
+      "args": [
+        "--strict"
+      ]
+    },
+    {
+      "kind": "CMD_EXIT",
+      "args": [
+        "0",
+        "python3",
+        "-m",
+        "proveit",
+        "version"
+      ]
+    },
+    {
+      "kind": "NO_FILE",
+      "args": [
+        "does-not-exist.txt"
+      ]
+    }
+  ]
+}

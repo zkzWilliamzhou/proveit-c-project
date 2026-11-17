@@ -1,0 +1,11 @@
+{
+  "help_command": ["python3", "-c", "print('--json')"],
+  "allowed_executables": ["python3", "python", "echo", "printf", "cat", "true", "false"],
+  "exclude_dirs": [".git", "node_modules", "__pycache__"],
+  "timeout_seconds": 4.0,
+  "max_output_bytes": 16384,
+  "workspace_budget_bytes": 1048576,
+  "cpu_seconds": 4,
+  "memory_bytes": 268435456,
+  "extra_claims": []
+}

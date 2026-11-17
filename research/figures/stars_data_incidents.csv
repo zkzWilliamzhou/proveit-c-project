@@ -1,0 +1,7 @@
+﻿incident,year,reported_effect,evidence_type,source
+Replit数据库删除,2025,删除1200余名高管及1190余家公司的记录；代理冻结期间行动,事件复盘/报道,https://agentbeam.com/blog/ai-agent-security-incidents-timeline
+Gemini CLI文件覆盖,2025,失败mkdir后继续移动文件，Windows覆盖目标路径,项目Issue/复盘,https://devops.com/the-agent-did-exactly-what-we-let-it-do
+Claude Code主目录删除,2025,递归删除扩展至用户可写文件，公开Issue记录,公开Issue/报道,https://adversa.ai/blog/ai-coding-agent-incidents
+Claude Code Terraform销毁,2026,错误环境状态文件导致terraform destroy，2.5年记录受影响,公开事后记录,https://devops.com/the-agent-did-exactly-what-we-let-it-do
+Cursor/Railway生产删除,2026,代理用广泛令牌删除生产卷及备份，9秒内发生,公开事后记录,https://reflektlab.ai/blog/ai-deleted-database
+Claude Cowork家庭照片删除,2026,授权仅清理临时Office文件，却删除照片目录,公开报道,https://www.truefoundry.com/blog/claude-code-dangerously-skip-permissions

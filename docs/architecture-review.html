@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>proveit — architecture review</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--ink:#e8ebf0;--dim:#9aa3b2;--good:#5ad19a;--warn:#e9b44c;--spec:#7a86a1;--accent:#7aa2f7}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  h1{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}
+  h2{font-size:20px;margin:44px 0 14px;letter-spacing:-.01em}
+  h3{font-size:16px;margin:0 0 8px}
+  p{margin:0 0 12px;color:var(--dim)}
+  code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b0d11;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#c8d3e8}
+  .lede{font-size:16px;color:var(--dim);max-width:760px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--dim);background:var(--panel)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card p{font-size:14px;margin:0 0 10px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:5px;padding:3px 8px;margin-bottom:12px}
+  .strong{background:rgba(90,209,154,.14);color:var(--good);border:1px solid rgba(90,209,154,.35)}
+  .worth{background:rgba(233,180,76,.13);color:var(--warn);border:1px solid rgba(233,180,76,.32)}
+  .spec{background:rgba(122,134,161,.15);color:var(--spec);border:1px solid rgba(122,134,161,.35)}
+  .files{font:12px ui-monospace,monospace;color:#8fa3c8;margin:0 0 12px}
+  .label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--spec);margin:14px 0 4px}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .ba>div{background:#0b0d11;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .ba h4{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+  svg{width:100%;height:auto;display:block}
+  .top{border:1px solid rgba(122,162,247,.4);background:linear-gradient(180deg,rgba(122,162,247,.09),rgba(122,162,247,.02));border-radius:12px;padding:22px;margin-top:20px}
+  .top h2{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--spec);font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+  td.ok{color:var(--good)}
+  .foot{margin-top:40px;color:var(--spec);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<main>
+  <h1>proveit — architecture review</h1>
+  <p class="lede">Deepening opportunities found in the code that every review round had to touch.
+  One candidate was implemented. Behaviour was frozen before the change and proved identical after.</p>
+  <div class="meta">
+    <span class="pill">method: improve-codebase-architecture</span>
+    <span class="pill">vocabulary: module · interface · depth · seam · adapter · leverage · locality</span>
+    <span class="pill">2026-11-12</span>
+    <span class="pill">4 candidates</span>
+  </div>
+
+  <h2>Where the friction was</h2>
+  <p>No commit history existed for this build, so change frequency came from
+  <code>docs/REVIEW_LOG.md</code>. Eight rounds touched <code>evaluate.py</code> most often. Its
+  <code>evaluate()</code> was a nine-branch dispatcher holding path safety, process bounding,
+  redaction and evidence shaping in one function. The interface was nearly as complex as the
+  implementation. That is a shallow module.</p>
+
+  <h2>Candidates</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="badge strong">Strong</span>
+      <h3>A · Deepen the CheckRunner</h3>
+      <p class="files">evaluate.py → checks.py + evaluate.py</p>
+      <p><strong>Problem.</strong> Nine branches plus four private helpers. Adding a check kind meant
+      editing the dispatcher, the import surface and the evidence helpers together.</p>
+      <p><strong>Solution.</strong> One deep module with a single public interface
+      <code>run(claim, ctx) → Finding</code>. A registry maps kinds to private handlers. The old
+      module becomes a 28-line adapter that owns the workspace lifetime.</p>
+      <p><strong>Benefits.</strong> Path safety gains locality in one adapter. The registry and the
+      fail-closed guard gain leverage over every kind. Tests exercise the real interface, not a
+      dispatcher they have to reconstruct.</p>
+      <div class="ba">
+        <div><h4>Before</h4>
+          <svg viewBox="0 0 300 176" role="img" aria-label="Shallow dispatcher">
+            <rect x="10" y="10" width="280" height="156" rx="10" fill="#11151c" stroke="#2b3140"/>
+            <text x="24" y="32" fill="#9aa3b2" font-size="11" font-family="monospace">evaluate.py · 205 lines</text>
+            <rect x="24" y="44" width="252" height="34" rx="6" fill="#1d2330" stroke="#39445a"/>
+            <text x="36" y="65" fill="#e8ebf0" font-size="11" font-family="monospace">evaluate() 9-way dispatch</text>
+            <g font-family="monospace" font-size="10" fill="#8fa3c8">
+              <rect x="24" y="88" width="78" height="24" rx="4" fill="#171c26" stroke="#303747"/><text x="32" y="104">paths</text>
+              <rect x="110" y="88" width="78" height="24" rx="4" fill="#171c26" stroke="#303747"/><text x="118" y="104">version</text>
+              <rect x="196" y="88" width="80" height="24" rx="4" fill="#171c26" stroke="#303747"/><text x="204" y="104">commands</text>
+              <rect x="24" y="120" width="78" height="24" rx="4" fill="#171c26" stroke="#303747"/><text x="32" y="136">helpers</text>
+              <rect x="110" y="120" width="78" height="24" rx="4" fill="#171c26" stroke="#303747"/><text x="118" y="136">redact</text>
+              <rect x="196" y="120" width="80" height="24" rx="4" fill="#171c26" stroke="#303747"/><text x="204" y="136">sandbox</text>
+            </g>
+            <text x="24" y="158" fill="#e9b44c" font-size="10" font-family="monospace">interface ≈ implementation</text>
+          </svg>
+        </div>
+        <div><h4>After</h4>
+          <svg viewBox="0 0 300 176" role="img" aria-label="Deep module">
+            <rect x="10" y="10" width="280" height="156" rx="10" fill="#11151c" stroke="#2b3140"/>
+            <text x="24" y="32" fill="#9aa3b2" font-size="11" font-family="monospace">adapter · 28 lines</text>
+            <rect x="24" y="42" width="252" height="26" rx="6" fill="#1d2330" stroke="#39445a"/>
+            <text x="36" y="59" fill="#e8ebf0" font-size="10" font-family="monospace">CheckContext(root, ws, config)</text>
+            <path d="M150 68 L150 82" stroke="#5ad19a" stroke-width="2" marker-end="url(#a)"/>
+            <defs><marker id="a" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#5ad19a"/></marker></defs>
+            <rect x="24" y="84" width="252" height="70" rx="8" fill="#16241d" stroke="#3d6b55"/>
+            <text x="36" y="103" fill="#5ad19a" font-size="11" font-family="monospace">checks.run(claim, ctx) → Finding</text>
+            <g font-family="monospace" font-size="10" fill="#a8d9c0">
+              <rect x="36" y="114" width="106" height="28" rx="4" fill="#1d3026" stroke="#3d6b55"/><text x="44" y="132">REGISTRY</text>
+              <rect x="152" y="114" width="112" height="28" rx="4" fill="#1d3026" stroke="#3d6b55"/><text x="160" y="132">fail-closed guard</text>
+            </g>
+            <text x="24" y="164" fill="#5ad19a" font-size="10" font-family="monospace">one interface · deep implementation</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge worth">Worth exploring</span>
+      <h3>B · Deepen the ClaimSource</h3>
+      <p class="files">extract.py · agent_report.py</p>
+      <p><strong>Problem.</strong> Two adapters already produce <code>Claim</code>, but their
+      directive parsing and deduplication rules differ.</p>
+      <p><strong>Solution.</strong> Share one parser and one volume policy behind a single
+      ClaimSource interface.</p>
+      <p><strong>Benefits.</strong> One more adapter would make the seam real; the cap fix from
+      round 8 would apply to agent reports too.</p>
+      <p><strong>Why not now.</strong> It would change extraction output, and the iron rule forbids
+      any behaviour change in this pass.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge spec">Speculative</span>
+      <h3>C · Deepen the Renderer</h3>
+      <p class="files">render.py · cli.py</p>
+      <p><strong>Problem.</strong> Almost none. Formatting changed once, in round 5, and stayed
+      stable.</p>
+      <p><strong>Solution.</strong> A richer table abstraction.</p>
+      <p><strong>Benefits.</strong> Low leverage. The deletion test says removing it just moves
+      string building into the CLI.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge spec">Rejected</span>
+      <h3>D · One file per check kind</h3>
+      <p class="files">evaluate.py split into 9 files</p>
+      <p><strong>Problem.</strong> Would scatter the shared safe-path logic that rounds 1 to 4 had
+      to repair in one place.</p>
+      <p><strong>Solution.</strong> Rejected. Eleven tiny modules with the same bug in four places
+      have less locality than one deep module.</p>
+    </div>
+  </div>
+
+  <div class="top">
+    <h2>Top recommendation: A, the CheckRunner</h2>
+    <p>It had the highest change frequency, the clearest deletion-test signal, and it was the only
+    candidate whose result could be proved byte-for-byte against a frozen transcript. Candidate B
+    is the natural next pass once a behaviour change is allowed.</p>
+    <table>
+      <tr><th>Check after refactor</th><th>Result</th></tr>
+      <tr><td>Golden transcript SHA-256</td><td class="ok">c3a1ee14…d1eb39470 · identical</td></tr>
+      <tr><td>Unit tests</td><td class="ok">114 passed, none added or weakened</td></tr>
+      <tr><td>Static audit</td><td class="ok">10 checks, 0 findings</td></tr>
+      <tr><td>Internal selftest</td><td class="ok">9/9</td></tr>
+      <tr><td>Own gate</td><td class="ok">exit 0</td></tr>
+    </table>
+  </div>
+
+  <p class="foot">Full reasoning, the grilling decisions and the exact commands are in
+  <code>docs/REFACTOR_REPORT.md</code> and <code>docs/adr/0003-checkrunner-registry.md</code>.
+  Self-contained HTML, no CDN, so it opens offline.</p>
+</main>
+</html>

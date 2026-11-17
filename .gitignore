@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+proveit.lock.json
+proveit.lock.json.lock
+.proveit-*.tmp

@@ -1,0 +1,24 @@
+{
+  "reports": [
+    {
+      "file": "01-prior-art-command-undo.md",
+      "source": "dr:undoshell/novelty_research.md",
+      "bytes": 40407
+    },
+    {
+      "file": "02-star-dynamics-and-demand.md",
+      "source": "dr:agent_undo_cli:20261111/star_dynamics_research.md",
+      "bytes": 37112
+    },
+    {
+      "file": "03-prior-art-proveit.md",
+      "source": "dr:proveit/novelty_research_proveit.md",
+      "bytes": 33903
+    },
+    {
+      "file": "04-security-checklist.md",
+      "source": "security_research.md",
+      "bytes": 46414
+    }
+  ]
+}
