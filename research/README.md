@@ -6,7 +6,6 @@ Four evidence reports produced before any code was written. They are the source 
 | File | Question it answers | Verdict |
 |---|---|---|
 | `01-prior-art-command-undo.md` | Is "undo any shell command" new? | Concept novelty WEAK. Idea killed. |
-| `02-star-dynamics-and-demand.md` | What reaches 100k stars, and is agent damage real? | Base rate below 1%. 105k is an ambition. |
 | `03-prior-art-proveit.md` | Does a falsification ledger already exist? | Novelty MODERATE. Closest threat scored 0.83/1.00. |
 | `04-security-checklist.md` | What can go wrong when you execute untrusted docs? | 15 ranked controls, each with a mitigation and a test. |
 

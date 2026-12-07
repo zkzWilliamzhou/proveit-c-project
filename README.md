@@ -154,9 +154,6 @@ Read `docs/SECURITY.md` before you trust this with anything sensitive.
   ledger raises `LedgerError`. It is not signed and it is not a blockchain.
 - `docs/NOVELTY.md` lists prior art. The pieces exist elsewhere; the ledger, the drift and the agent
   report falsification are the parts we could not find in one tool. Novelty verdict: MODERATE.
-- `docs/STAR_PLAN.md` explains why 105k stars is an ambition, not a promise. Public repositories
-  above 100k stars number around twenty out of millions. The evidence-based base rate for a new
-  single-maintainer project sits below 1%.
 
 ## Layout
 
